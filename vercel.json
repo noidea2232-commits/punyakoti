@@ -1,7 +1,13 @@
 {
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/uploads/(.*)",
+      "destination": "/api/uploads/$1"
+    },
+    {
+      "source": "/((?!api/|src/assets/|assets/|robots\\.txt|sitemap\\.xml).*)",
       "destination": "/index.html"
     }
   ]

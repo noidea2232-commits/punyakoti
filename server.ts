@@ -15,11 +15,16 @@ const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
 const IS_PRODUCTION = process.env.NODE_ENV === 'production';
+const IS_VERCEL = process.env.VERCEL === '1' || Boolean(process.env.VERCEL_ENV);
 
-const DATA_DIR = path.resolve(__dirname, 'data');
+const DATA_DIR = IS_VERCEL
+  ? path.join('/tmp', 'punyakoti-data')
+  : path.resolve(__dirname, 'data');
 const CATALOG_FILE = path.join(DATA_DIR, 'catalog.json');
 const ADMIN_FILE = path.join(DATA_DIR, 'admin.json');
-const UPLOADS_DIR = path.resolve(__dirname, 'uploads');
+const UPLOADS_DIR = IS_VERCEL
+  ? path.join('/tmp', 'punyakoti-uploads')
+  : path.resolve(__dirname, 'uploads');
 const DIST_DIR = path.resolve(__dirname, 'dist');
 
 const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
@@ -485,7 +490,7 @@ function detectImageExtension(buffer: Buffer, mimeType: string): 'jpg' | 'png' |
   return null;
 }
 
-async function startServer(): Promise<void> {
+export async function createApp(options: { includeStatic?: boolean } = {}): Promise<express.Express> {
   ensureStorageDirs();
   loadCatalog();
 
@@ -493,15 +498,14 @@ async function startServer(): Promise<void> {
   app.disable('x-powered-by');
   app.use(express.json({ limit: '6mb' }));
 
-  app.use(
-    '/uploads',
-    express.static(UPLOADS_DIR, {
-      setHeaders: (res) => {
-        res.setHeader('X-Content-Type-Options', 'nosniff');
-        res.setHeader('Cache-Control', 'public, max-age=604800');
-      },
-    })
-  );
+  const uploadsMiddleware = express.static(UPLOADS_DIR, {
+    setHeaders: (res) => {
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.setHeader('Cache-Control', 'public, max-age=604800');
+    },
+  });
+  app.use('/uploads', uploadsMiddleware);
+  app.use('/api/uploads', uploadsMiddleware);
 
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true });
@@ -727,38 +731,51 @@ async function startServer(): Promise<void> {
     });
   });
 
-  let mountedVite = false;
-  if (!IS_PRODUCTION) {
-    try {
-      const { createServer: createViteServer } = await import('vite');
-      const vite = await createViteServer({
-        server: { middlewareMode: true },
-        appType: 'spa',
+  if (options.includeStatic !== false && !IS_VERCEL) {
+    let mountedVite = false;
+    if (!IS_PRODUCTION) {
+      try {
+        const { createServer: createViteServer } = await import('vite');
+        const vite = await createViteServer({
+          server: { middlewareMode: true },
+          appType: 'spa',
+        });
+        app.use(vite.middlewares);
+        mountedVite = true;
+      } catch {
+        mountedVite = false;
+      }
+    }
+
+    if (!mountedVite) {
+      app.use(express.static(DIST_DIR));
+      app.get('*', (req, res, next) => {
+        if (req.path.startsWith('/api/') || req.path.startsWith('/uploads/')) {
+          next();
+          return;
+        }
+        res.sendFile(path.join(DIST_DIR, 'index.html'));
       });
-      app.use(vite.middlewares);
-      mountedVite = true;
-    } catch {
-      mountedVite = false;
     }
   }
 
-  if (!mountedVite) {
-    app.use(express.static(DIST_DIR));
-    app.get('*', (req, res, next) => {
-      if (req.path.startsWith('/api/') || req.path.startsWith('/uploads/')) {
-        next();
-        return;
-      }
-      res.sendFile(path.join(DIST_DIR, 'index.html'));
-    });
-  }
-
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`PunyaKoti Organic Storefront + Admin API running on http://0.0.0.0:${PORT}`);
-  });
+  return app;
 }
 
-startServer().catch((err) => {
-  console.error('Failed to start server:', err);
-  process.exit(1);
-});
+const isMainModule =
+  !IS_VERCEL &&
+  Boolean(process.argv[1]) &&
+  path.resolve(process.argv[1]) === path.resolve(__filename);
+
+if (isMainModule) {
+  createApp({ includeStatic: true })
+    .then((app) => {
+      app.listen(PORT, '0.0.0.0', () => {
+        console.log(`PunyaKoti Organic Storefront + Admin API running on http://0.0.0.0:${PORT}`);
+      });
+    })
+    .catch((err) => {
+      console.error('Failed to start server:', err);
+      process.exit(1);
+    });
+}
