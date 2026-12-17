@@ -60,28 +60,36 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 bg-[#FFF9ED]/95 backdrop-blur-sm border-b border-[#174B2B]/12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 lg:gap-8">
-        {/* Zone 1: Brand Logo (original design & proportions preserved) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4 lg:gap-6">
+        {/* Zone 1: Brand Emblem & Wordmark Lockup */}
         <a
           href="/"
           onClick={(e) => {
             e.preventDefault();
             navigate('/');
           }}
-          className="shrink-0 flex items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#174B2B] rounded"
+          className="shrink-0 flex items-center gap-2.5 sm:gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#174B2B] rounded-lg py-1"
           aria-label={storeSettings.brandName}
         >
           <img
             src={storeSettings.logoImage}
             alt={storeSettings.brandName}
-            className="h-10 sm:h-11 w-auto object-contain"
+            className="h-12 sm:h-14 w-auto object-contain shrink-0"
             referrerPolicy="no-referrer"
           />
+          <div className="leading-tight">
+            <div className="font-display text-base sm:text-lg font-bold tracking-tight text-[#174B2B] whitespace-nowrap">
+              {lang === 'kn' ? storeSettings.brandNameKn : 'PunyaKoti'}
+            </div>
+            <div className="hidden sm:block text-[10px] font-semibold uppercase tracking-[0.12em] text-[#558B36] whitespace-nowrap">
+              {lang === 'kn' ? 'ಸಾವಯವ ಉತ್ಪನ್ನಗಳು' : 'Organic Products'}
+            </div>
+          </div>
         </a>
 
         {/* Zone 2: Single-line Primary Navigation (Desktop) */}
         <nav
-          className="hidden lg:flex items-center gap-7"
+          className="hidden lg:flex items-center gap-5 xl:gap-7"
           aria-label="Primary navigation"
         >
           <a

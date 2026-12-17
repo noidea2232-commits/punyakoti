@@ -3,7 +3,7 @@ export const storeSettings = {
   brandNameKn: 'ಪುಣ್ಯಕೋಟಿ ಸಾವಯವ ಉತ್ಪನ್ನಗಳು',
   tagline: 'From Our Farmers to Your Family',
   taglineKn: 'ನಮ್ಮ ರೈತರಿಂದ ನಿಮ್ಮ ಕುಟುಂಬಕ್ಕೆ',
-  logoImage: '/assets/aistudio/image_266c7b9c.png',
+  logoImage: '/assets/punyakoti-logo.png',
   upiQrImage: '/assets/aistudio/image_d21caa5e.png',
   upiId: '9113284446@ybl',
   whatsappNumber: '919113284446',

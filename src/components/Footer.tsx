@@ -20,13 +20,21 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/15">
           {/* Brand Column */}
           <div className="space-y-4">
-            <div className="bg-[#FFF9ED] inline-block px-3 py-2 rounded-lg">
+            <div className="bg-[#FFF9ED] inline-flex items-center gap-3 px-3.5 py-2 rounded-2xl shadow-sm">
               <img
                 src={storeSettings.logoImage}
                 alt={storeSettings.brandName}
-                className="h-10 w-auto object-contain"
+                className="h-14 w-auto object-contain shrink-0"
                 referrerPolicy="no-referrer"
               />
+              <div className="leading-tight pr-1">
+                <div className="font-display text-base font-bold text-[#174B2B]">
+                  {lang === 'kn' ? storeSettings.brandNameKn : 'PunyaKoti'}
+                </div>
+                <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#558B36]">
+                  {lang === 'kn' ? 'ಸಾವಯವ ಉತ್ಪನ್ನಗಳು' : 'Organic Products'}
+                </div>
+              </div>
             </div>
             <p className="text-sm text-[#FFF9ED]/85 leading-relaxed">
               {lang === 'kn' ? storeSettings.taglineKn : storeSettings.tagline}
