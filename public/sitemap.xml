@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/</loc><priority>1.0</priority></url>
+  <url><loc>/shop</loc><priority>0.9</priority></url>
+  <url><loc>/category/rice-and-grains</loc><priority>0.8</priority></url>
+  <url><loc>/category/millets</loc><priority>0.8</priority></url>
+  <url><loc>/category/oils</loc><priority>0.8</priority></url>
+  <url><loc>/category/jaggery</loc><priority>0.8</priority></url>
+  <url><loc>/category/ghee</loc><priority>0.8</priority></url>
+  <url><loc>/category/pink-salt</loc><priority>0.7</priority></url>
+  <url><loc>/category/other</loc><priority>0.7</priority></url>
+  <url><loc>/about</loc><priority>0.6</priority></url>
+  <url><loc>/farmer-sourcing</loc><priority>0.7</priority></url>
+  <url><loc>/contact</loc><priority>0.6</priority></url>
+  <url><loc>/privacy-policy</loc><priority>0.4</priority></url>
+  <url><loc>/terms-and-conditions</loc><priority>0.4</priority></url>
+  <url><loc>/delivery-policy</loc><priority>0.4</priority></url>
+</urlset>
